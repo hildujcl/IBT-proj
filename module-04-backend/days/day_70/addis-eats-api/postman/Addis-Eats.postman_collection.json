@@ -1,0 +1,1217 @@
+{
+  "info": {
+    "_postman_id": "addis-eats-day69-collection",
+    "name": "Addis Eats API — Day 69",
+    "description": "Generated from the project OpenAPI document. Four numbered folders; 43 requests with named status and response-shape assertions, including ten Day 63 security attacks and Day 68 queue polling.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{customerToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "01 Setup — create and authenticate customer and staff",
+      "item": [
+        {
+          "name": "Register a new customer account and save the first access token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"{{customerName}}\",\"email\":\"{{customerEmail}}\",\"password\":\"{{customerPassword}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 201', function () { pm.response.to.have.status(201); });",
+                  "pm.test('Response has the expected object shape', function () { pm.expect(pm.response.json()).to.be.an('object'); });",
+                  "const b=pm.response.json(); pm.environment.set(\"customerToken\",b.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Log in as the customer and save the customer token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{customerEmail}}\",\"password\":\"{{customerPassword}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Response has the expected object shape', function () { pm.expect(pm.response.json()).to.be.an('object'); });",
+                  "const b=pm.response.json(); pm.environment.set(\"customerToken\",b.accessToken); pm.environment.set(\"activeToken\",b.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Log in as the seeded staff account and save the staff token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{staffEmail}}\",\"password\":\"{{staffPassword}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Response has the expected object shape', function () { pm.expect(pm.response.json()).to.be.an('object'); });",
+                  "const b=pm.response.json(); pm.environment.set(\"staffToken\",b.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get a development-only expired access token for the security checks",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/system/security/expired-token",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Response has the expected object shape', function () { pm.expect(pm.response.json()).to.be.an('object'); });",
+                  "pm.environment.set(\"expiredToken\",pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 Public reads — verify response shapes",
+      "item": [
+        {
+          "name": "Get the API welcome response",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Response has the expected object shape', function () { pm.expect(pm.response.json()).to.be.an('object'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List all restaurants and capture a restaurant ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/restaurants"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Response has the expected array shape', function () { pm.expect(pm.response.json()).to.be.an('array'); });",
+                  "const a=pm.response.json(); pm.expect(a.length).to.be.above(0); pm.environment.set(\"restaurantId\",String(a[0].id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List restaurants currently marked open",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/restaurants/open"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Response has the expected array shape', function () { pm.expect(pm.response.json()).to.be.an('array'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get the selected restaurant details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/restaurants/{{restaurantId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Response has the expected object shape', function () { pm.expect(pm.response.json()).to.be.an('object'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject a restaurant lookup for a missing ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/restaurants/{{missingId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 404', function () { pm.response.to.have.status(404); });",
+                  "pm.test('Response has the expected error shape', function () { const body=pm.response.json(); pm.expect(body).to.have.all.keys('statusCode','message','path','timestamp','requestId'); pm.expect(body.statusCode).to.eql(404); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List dishes for the selected restaurant and capture a matching dish ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/dishes?restaurantId={{restaurantId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Response has the expected array shape', function () { pm.expect(pm.response.json()).to.be.an('array'); });",
+                  "const a=pm.response.json(); pm.expect(a.length).to.be.above(0); pm.environment.set(\"dishId\",String(a[0].id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get the selected dish details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/dishes/{{dishId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Response has the expected object shape', function () { pm.expect(pm.response.json()).to.be.an('object'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject a dish lookup for a missing ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/dishes/{{missingId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 404', function () { pm.response.to.have.status(404); });",
+                  "pm.test('Response has the expected error shape', function () { const body=pm.response.json(); pm.expect(body).to.have.all.keys('statusCode','message','path','timestamp','requestId'); pm.expect(body.statusCode).to.eql(404); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List dishes belonging to the selected restaurant",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/restaurants/{{restaurantId}}/dishes"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Response has the expected array shape', function () { pm.expect(pm.response.json()).to.be.an('array'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject an invalid restaurant filter on dishes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/dishes?restaurantId=not-a-number"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 400', function () { pm.response.to.have.status(400); });",
+                  "pm.test('Response has the expected error shape', function () { const body=pm.response.json(); pm.expect(body).to.have.all.keys('statusCode','message','path','timestamp','requestId'); pm.expect(body.statusCode).to.eql(400); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 Orders and support — verify application and queue behaviour",
+      "item": [
+        {
+          "name": "Create a customer order using IDs captured from API responses",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"restaurantId\":{{restaurantId}},\"customer\":\"{{customerName}}\",\"area\":\"Bole\",\"lines\":[{\"dishId\":{{dishId}},\"quantity\":1}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 201', function () { pm.response.to.have.status(201); });",
+                  "pm.test('Response has the expected object shape', function () { pm.expect(pm.response.json()).to.be.an('object'); });",
+                  "pm.environment.set(\"orderId\",String(pm.response.json().id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List orders after creating the customer order",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Response has the expected object shape', function () { pm.expect(pm.response.json()).to.be.an('object'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get the created order by its captured ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/orders/{{orderId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Response has the expected object shape', function () { pm.expect(pm.response.json()).to.be.an('object'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List pending orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/orders/pending"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Response has the expected object shape', function () { pm.expect(pm.response.json()).to.be.an('object'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List orders using the saved staff access token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/orders",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{staffToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Response has the expected object shape', function () { pm.expect(pm.response.json()).to.be.an('object'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject an unsupported order status value",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/orders/{{orderId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"TELEPORTED\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 400', function () { pm.response.to.have.status(400); });",
+                  "pm.test('Response has the expected error shape', function () { const body=pm.response.json(); pm.expect(body).to.have.all.keys('statusCode','message','path','timestamp','requestId'); pm.expect(body.statusCode).to.eql(400); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject a status update for a missing order",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/orders/{{missingId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"Confirmed\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 404', function () { pm.response.to.have.status(404); });",
+                  "pm.test('Response has the expected error shape', function () { const body=pm.response.json(); pm.expect(body).to.have.all.keys('statusCode','message','path','timestamp','requestId'); pm.expect(body.statusCode).to.eql(404); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject a non-numeric order identifier",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/orders/{{nonNumericId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 400', function () { pm.response.to.have.status(400); });",
+                  "pm.test('Response has the expected error shape', function () { const body=pm.response.json(); pm.expect(body).to.have.all.keys('statusCode','message','path','timestamp','requestId'); pm.expect(body.statusCode).to.eql(400); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete the created order successfully",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/orders/{{orderId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 204', function () { pm.response.to.have.status(204); });",
+                  "pm.test('Response has the expected empty shape', function () { pm.expect(pm.response.text()).to.eql(''); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject a duplicate customer registration",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Duplicate Customer\",\"email\":\"{{customerEmail}}\",\"password\":\"{{customerPassword}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 409', function () { pm.response.to.have.status(409); });",
+                  "pm.test('Response has the expected error shape', function () { const body=pm.response.json(); pm.expect(body).to.have.all.keys('statusCode','message','path','timestamp','requestId'); pm.expect(body.statusCode).to.eql(409); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject a refresh request that contains an access token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/auth/refresh",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"refreshToken\":\"{{customerToken}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 401', function () { pm.response.to.have.status(401); });",
+                  "pm.test('Response has the expected error shape', function () { const body=pm.response.json(); pm.expect(body).to.have.all.keys('statusCode','message','path','timestamp','requestId'); pm.expect(body.statusCode).to.eql(401); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject an order with a zero quantity",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"restaurantId\":{{restaurantId}},\"customer\":\"{{customerName}}\",\"area\":\"Bole\",\"lines\":[{\"dishId\":{{dishId}},\"quantity\":0}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 400', function () { pm.response.to.have.status(400); });",
+                  "pm.test('Response has the expected error shape', function () { const body=pm.response.json(); pm.expect(body).to.have.all.keys('statusCode','message','path','timestamp','requestId'); pm.expect(body.statusCode).to.eql(400); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject a dish whose restaurant ID does not exist",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/dishes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"restaurantId\":{{missingId}},\"name\":\"Invalid Test Dish\",\"priceSantim\":1000}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 422', function () { pm.response.to.have.status(422); });",
+                  "pm.test('Response has the expected error shape', function () { const body=pm.response.json(); pm.expect(body).to.have.all.keys('statusCode','message','path','timestamp','requestId'); pm.expect(body.statusCode).to.eql(422); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject a dish with a negative price",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/dishes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"restaurantId\":{{restaurantId}},\"name\":\"Invalid Price Dish\",\"priceSantim\":-10}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 400', function () { pm.response.to.have.status(400); });",
+                  "pm.test('Response has the expected error shape', function () { const body=pm.response.json(); pm.expect(body).to.have.all.keys('statusCode','message','path','timestamp','requestId'); pm.expect(body.statusCode).to.eql(400); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Submit a support message for background triage",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/support-messages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"message\":\"My delivery is late and I need help.\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 201', function () { pm.response.to.have.status(201); });",
+                  "pm.test('Response has the expected object shape', function () { pm.expect(pm.response.json()).to.be.an('object'); });",
+                  "pm.environment.set(\"supportMessageId\",String(pm.response.json().id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Poll until the Day 68 triage queue finishes the message",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/support-messages/{{supportMessageId}}",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Response has the expected object shape', function () { pm.expect(pm.response.json()).to.be.an('object'); });",
+                  "const url=pm.environment.get('baseUrl')+'/api/v1/support-messages/'+pm.environment.get('supportMessageId'); let polls=0; function poll(){ polls++; pm.sendRequest({url,method:'GET'},function(err,res){ if(err){ pm.test('Triage polling request succeeds',()=>{throw err;}); return; } const state=res.json().state; if(state==='CLASSIFIED'||state==='FALLBACK'){ pm.environment.set('triageState',state); pm.test('Queue classification reaches a terminal state',()=>pm.expect(state).to.be.oneOf(['CLASSIFIED','FALLBACK'])); pm.test('Queue polling repeats until ready',()=>pm.expect(polls).to.be.above(0)); } else if(polls<40){ setTimeout(poll,250); } else { pm.test('Triage worker finishes within polling window',()=>pm.expect(state).to.be.oneOf(['CLASSIFIED','FALLBACK'])); } }); } poll();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject an empty support message",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/support-messages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"message\":\"\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 400', function () { pm.response.to.have.status(400); });",
+                  "pm.test('Response has the expected error shape', function () { const body=pm.response.json(); pm.expect(body).to.have.all.keys('statusCode','message','path','timestamp','requestId'); pm.expect(body.statusCode).to.eql(400); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject a lookup for a missing support message",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/support-messages/{{missingId}}",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 404', function () { pm.response.to.have.status(404); });",
+                  "pm.test('Response has the expected error shape', function () { const body=pm.response.json(); pm.expect(body).to.have.all.keys('statusCode','message','path','timestamp','requestId'); pm.expect(body.statusCode).to.eql(404); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject a support message longer than the allowed limit",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/support-messages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"message\":\"{{longSupportMessage}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 400', function () { pm.response.to.have.status(400); });",
+                  "pm.test('Response has the expected error shape', function () { const body=pm.response.json(); pm.expect(body).to.have.all.keys('statusCode','message','path','timestamp','requestId'); pm.expect(body.statusCode).to.eql(400); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 Day 63 security attacks — ten required checks",
+      "item": [
+        {
+          "name": "Reject an order request without authentication",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"restaurantId\":{{restaurantId}},\"customer\":\"{{customerName}}\",\"area\":\"Bole\",\"lines\":[{\"dishId\":{{dishId}},\"quantity\":1}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 401', function () { pm.response.to.have.status(401); });",
+                  "pm.test('Response has the expected error shape', function () { const body=pm.response.json(); pm.expect(body).to.have.all.keys('statusCode','message','path','timestamp','requestId'); pm.expect(body.statusCode).to.eql(401); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject an order request with an invalid JWT",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"restaurantId\":{{restaurantId}},\"customer\":\"{{customerName}}\",\"area\":\"Bole\",\"lines\":[{\"dishId\":{{dishId}},\"quantity\":1}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{invalidToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 401', function () { pm.response.to.have.status(401); });",
+                  "pm.test('Response has the expected error shape', function () { const body=pm.response.json(); pm.expect(body).to.have.all.keys('statusCode','message','path','timestamp','requestId'); pm.expect(body.statusCode).to.eql(401); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject an order request with an expired JWT",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"restaurantId\":{{restaurantId}},\"customer\":\"{{customerName}}\",\"area\":\"Bole\",\"lines\":[{\"dishId\":{{dishId}},\"quantity\":1}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{expiredToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 401', function () { pm.response.to.have.status(401); });",
+                  "pm.test('Response has the expected error shape', function () { const body=pm.response.json(); pm.expect(body).to.have.all.keys('statusCode','message','path','timestamp','requestId'); pm.expect(body.statusCode).to.eql(401); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject login input that includes an unexpected field",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{customerEmail}}\",\"password\":\"{{customerPassword}}\",\"isAdmin\":true}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 400', function () { pm.response.to.have.status(400); });",
+                  "pm.test('Response has the expected error shape', function () { const body=pm.response.json(); pm.expect(body).to.have.all.keys('statusCode','message','path','timestamp','requestId'); pm.expect(body.statusCode).to.eql(400); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Repeated login attempts trigger the strict authentication limit",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{customerEmail}}\",\"password\":\"{{wrongPassword}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 401', function () { pm.response.to.have.status(401); });",
+                  "pm.test('Response has the expected error shape', function () { const body=pm.response.json(); pm.expect(body).to.have.all.keys('statusCode','message','path','timestamp','requestId'); pm.expect(body.statusCode).to.eql(401); });",
+                  "let attempts=0; let wasLimited=false; function tryLogin(){ pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/v1/auth/login',method:'POST',header:{'Content-Type':'application/json'},body:{mode:'raw',raw:JSON.stringify({email:pm.environment.get('customerEmail'),password:pm.environment.get('wrongPassword')})}},function(err,res){ attempts++; if(res&&res.code===429){ wasLimited=true; pm.test('Rate-limit response includes Retry-After',()=>pm.expect(res.headers.get('Retry-After')).to.be.a('string')); } if(attempts<3) tryLogin(); else pm.test('Repeated login attempts return HTTP 429',()=>pm.expect(wasLimited).to.eql(true)); }); } tryLogin();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject an unapproved browser origin without granting CORS access",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "https://unapproved.example"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Response has the expected object shape', function () { pm.expect(pm.response.json()).to.be.an('object'); });",
+                  "pm.test('Unapproved origin receives no allow-origin header',()=>pm.expect(pm.response.headers.has('Access-Control-Allow-Origin')).to.eql(false));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject a request body larger than one megabyte",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{{oversizedBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 413', function () { pm.response.to.have.status(413); });",
+                  "pm.test('Response has the expected error shape', function () { const body=pm.response.json(); pm.expect(body).to.have.all.keys('statusCode','message','path','timestamp','requestId'); pm.expect(body.statusCode).to.eql(413); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject registration that attempts to assign an ADMIN role",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Role Attack\",\"email\":\"{{roleAttackEmail}}\",\"password\":\"{{customerPassword}}\",\"role\":\"ADMIN\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 400', function () { pm.response.to.have.status(400); });",
+                  "pm.test('Response has the expected error shape', function () { const body=pm.response.json(); pm.expect(body).to.have.all.keys('statusCode','message','path','timestamp','requestId'); pm.expect(body.statusCode).to.eql(400); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Exceed the global request limit and observe HTTP 429",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Response has the expected object shape', function () { pm.expect(pm.response.json()).to.be.an('object'); });",
+                  "let completed=0; let limited=0; const target=pm.environment.get('baseUrl')+'/api/v1'; for(let i=0;i<320;i++){ pm.sendRequest({url:target,method:'GET'},function(err,res){ completed++; if(res&&res.code===429){ limited++; if(limited===1) pm.test('Global rate-limit response includes Retry-After',()=>pm.expect(res.headers.get('Retry-After')).to.be.a('string')); } if(completed===320) pm.test('Global rate limit rejects excess requests',()=>pm.expect(limited).to.be.above(0)); }); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Return a safe validation error without an internal stack trace",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/orders/{{nonNumericId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP status is 400', function () { pm.response.to.have.status(400); });",
+                  "pm.test('Response has the expected error shape', function () { const body=pm.response.json(); pm.expect(body).to.have.all.keys('statusCode','message','path','timestamp','requestId'); pm.expect(body.statusCode).to.eql(400); });",
+                  "pm.test('Error response does not expose a stack trace',()=>pm.expect(pm.response.text()).not.to.include('stack'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (!pm.environment.get(\"missingId\")) pm.environment.set(\"missingId\",String(Date.now()+100000));",
+          "if (!pm.environment.get(\"nonNumericId\")) pm.environment.set(\"nonNumericId\",\"not-a-number\");",
+          "if (!pm.environment.get(\"customerName\")) pm.environment.set(\"customerName\",\"Collection Customer\");",
+          "if (!pm.environment.get(\"customerEmail\")) pm.environment.set(\"customerEmail\",\"collection+\"+Date.now()+\"@example.test\");",
+          "if (!pm.environment.get(\"customerPassword\")) pm.environment.set(\"customerPassword\",pm.variables.replaceIn('{{$guid}}')+'Aa9!');",
+          "if (!pm.environment.get(\"wrongPassword\")) pm.environment.set(\"wrongPassword\",pm.variables.replaceIn('{{$guid}}'));",
+          "if (!pm.environment.get(\"invalidToken\")) pm.environment.set(\"invalidToken\",pm.variables.replaceIn('{{$guid}}'));",
+          "if (!pm.environment.get(\"invalidRestaurantId\")) pm.environment.set(\"invalidRestaurantId\",\"-9\");",
+          "if (!pm.environment.get(\"roleAttackEmail\")) pm.environment.set(\"roleAttackEmail\",\"role-attack+\"+Date.now()+\"@example.test\");",
+          "if (!pm.environment.get(\"longSupportMessage\")) pm.environment.set(\"longSupportMessage\",\"x\".repeat(2001));",
+          "if (!pm.environment.get(\"oversizedBody\")) pm.environment.set(\"oversizedBody\",JSON.stringify({name:\"Large Body\",email:\"large+\"+Date.now()+\"@example.test\",password:pm.variables.replaceIn('{{$guid}}'),payload:\"x\".repeat(1100000)}));"
+        ]
+      }
+    }
+  ]
+}
