@@ -1,0 +1,398 @@
+
+> addis-eats-api@0.0.1 test
+> node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --verbose
+
+FAIL src/support/triage/triage.service.spec.ts
+  ● Test suite failed to run
+
+    Must use import to load ES Module: C:\Users\HP\Documents\new repo\IBT-proj\module-04-backend\days\day_73\addis-eats-api\node_modules\@nestjs\common\index.js
+
+    The file contains ESM syntax (import/export) that could not be executed as CommonJS. Either:
+      - Configure a transform (e.g. babel-jest) that compiles this file to CommonJS (see https://jestjs.io/docs/code-transformation)
+      - If the file is in "node_modules", allow it to be transformed by adjusting "transformIgnorePatterns" (see https://jestjs.io/docs/configuration#transformignorepatterns-arraystring)
+      - Use Node v24.9+ where Jest supports require(esm) natively (see https://jestjs.io/docs/ecmascript-modules#require-of-esm)
+
+    [0m[31m[1m>[22m[39m[90m 1 |[39m [36mimport[39m { [33mInject[39m[33m,[39m [33mInjectable[39m[33m,[39m [33mLogger[39m } [36mfrom[39m [32m'@nestjs/common'[39m[33m;[39m
+     [90m   |[39m [31m[1m^[22m[39m
+     [90m 2 |[39m [36mimport[39m { [33mInjectQueue[39m } [36mfrom[39m [32m'@nestjs/bullmq'[39m[33m;[39m
+     [90m 3 |[39m [36mimport[39m type { [33mQueue[39m } [36mfrom[39m [32m'bullmq'[39m[33m;[39m
+     [90m 4 |[39m [36mimport[39m { [33mAI_SERVICE[39m } [36mfrom[39m [32m'../ai/ai-service.interface'[39m[33m;[39m[0m
+
+      at createRequireEsmError (node_modules/jest-runtime/build/index.js:452:17)
+      at Object.<anonymous> (src/support/triage/triage.service.ts:1:1)
+      at Object.<anonymous> (src/support/triage/triage.service.spec.ts:2:1)
+
+FAIL src/support/triage/triage.cases.spec.ts
+  ● Test suite failed to run
+
+    Must use import to load ES Module: C:\Users\HP\Documents\new repo\IBT-proj\module-04-backend\days\day_73\addis-eats-api\node_modules\@nestjs\common\index.js
+
+    The file contains ESM syntax (import/export) that could not be executed as CommonJS. Either:
+      - Configure a transform (e.g. babel-jest) that compiles this file to CommonJS (see https://jestjs.io/docs/code-transformation)
+      - If the file is in "node_modules", allow it to be transformed by adjusting "transformIgnorePatterns" (see https://jestjs.io/docs/configuration#transformignorepatterns-arraystring)
+      - Use Node v24.9+ where Jest supports require(esm) natively (see https://jestjs.io/docs/ecmascript-modules#require-of-esm)
+
+    [0m[31m[1m>[22m[39m[90m 1 |[39m [36mimport[39m { [33mInjectable[39m } [36mfrom[39m [32m'@nestjs/common'[39m[33m;[39m
+     [90m   |[39m [31m[1m^[22m[39m
+     [90m 2 |[39m [36mimport[39m type { [33mAiCompletion[39m[33m,[39m [33mAiService[39m } [36mfrom[39m [32m'./ai-service.interface'[39m[33m;[39m
+     [90m 3 |[39m
+     [90m 4 |[39m [33m@[39m[33mInjectable[39m()[0m
+
+      at createRequireEsmError (node_modules/jest-runtime/build/index.js:452:17)
+      at Object.<anonymous> (src/support/ai/fake-ai.service.ts:1:1)
+      at Object.<anonymous> (src/support/triage/triage.cases.spec.ts:4:1)
+
+FAIL src/images/storage/storage.service.spec.ts
+  ● Test suite failed to run
+
+    Must use import to load ES Module: C:\Users\HP\Documents\new repo\IBT-proj\module-04-backend\days\day_73\addis-eats-api\node_modules\@nestjs\common\index.js
+
+    The file contains ESM syntax (import/export) that could not be executed as CommonJS. Either:
+      - Configure a transform (e.g. babel-jest) that compiles this file to CommonJS (see https://jestjs.io/docs/code-transformation)
+      - If the file is in "node_modules", allow it to be transformed by adjusting "transformIgnorePatterns" (see https://jestjs.io/docs/configuration#transformignorepatterns-arraystring)
+      - Use Node v24.9+ where Jest supports require(esm) natively (see https://jestjs.io/docs/ecmascript-modules#require-of-esm)
+
+    [0m[31m[1m>[22m[39m[90m 1 |[39m [36mimport[39m { [33mInjectable[39m } [36mfrom[39m [32m'@nestjs/common'[39m[33m;[39m
+     [90m   |[39m [31m[1m^[22m[39m
+     [90m 2 |[39m [36mimport[39m { mkdir[33m,[39m writeFile[33m,[39m unlink } [36mfrom[39m [32m'node:fs/promises'[39m[33m;[39m
+     [90m 3 |[39m [36mimport[39m { dirname[33m,[39m isAbsolute[33m,[39m relative[33m,[39m resolve } [36mfrom[39m [32m'node:path'[39m[33m;[39m
+     [90m 4 |[39m[0m
+
+      at createRequireEsmError (node_modules/jest-runtime/build/index.js:452:17)
+      at Object.<anonymous> (src/images/storage/storage.service.ts:1:1)
+      at Object.<anonymous> (src/images/storage/storage.service.spec.ts:1:1)
+
+FAIL src/common/pagination/page.spec.ts
+  ● Test suite failed to run
+
+    Must use import to load ES Module: C:\Users\HP\Documents\new repo\IBT-proj\module-04-backend\days\day_73\addis-eats-api\node_modules\@nestjs\common\index.js
+
+    The file contains ESM syntax (import/export) that could not be executed as CommonJS. Either:
+      - Configure a transform (e.g. babel-jest) that compiles this file to CommonJS (see https://jestjs.io/docs/code-transformation)
+      - If the file is in "node_modules", allow it to be transformed by adjusting "transformIgnorePatterns" (see https://jestjs.io/docs/configuration#transformignorepatterns-arraystring)
+      - Use Node v24.9+ where Jest supports require(esm) natively (see https://jestjs.io/docs/ecmascript-modules#require-of-esm)
+
+    [0m[31m[1m>[22m[39m[90m 1 |[39m [36mimport[39m { [33mBadRequestException[39m } [36mfrom[39m [32m'@nestjs/common'[39m[33m;[39m
+     [90m   |[39m [31m[1m^[22m[39m
+     [90m 2 |[39m [36mimport[39m { paginate[33m,[39m validatePaginationQuery } [36mfrom[39m [32m'./page'[39m[33m;[39m
+     [90m 3 |[39m
+     [90m 4 |[39m describe([32m'shared pagination'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at createRequireEsmError (node_modules/jest-runtime/build/index.js:452:17)
+      at Object.<anonymous> (src/common/pagination/page.spec.ts:1:1)
+
+FAIL src/seed/demo-seed.service.spec.ts
+  ● Test suite failed to run
+
+    Must use import to load ES Module: C:\Users\HP\Documents\new repo\IBT-proj\module-04-backend\days\day_73\addis-eats-api\node_modules\@nestjs\common\index.js
+
+    The file contains ESM syntax (import/export) that could not be executed as CommonJS. Either:
+      - Configure a transform (e.g. babel-jest) that compiles this file to CommonJS (see https://jestjs.io/docs/code-transformation)
+      - If the file is in "node_modules", allow it to be transformed by adjusting "transformIgnorePatterns" (see https://jestjs.io/docs/configuration#transformignorepatterns-arraystring)
+      - Use Node v24.9+ where Jest supports require(esm) natively (see https://jestjs.io/docs/ecmascript-modules#require-of-esm)
+
+    [0m[31m[1m>[22m[39m[90m 1 |[39m [36mimport[39m { [33mInject[39m[33m,[39m [33mInjectable[39m[33m,[39m [33mOnApplicationBootstrap[39m } [36mfrom[39m [32m'@nestjs/common'[39m[33m;[39m
+     [90m   |[39m [31m[1m^[22m[39m
+     [90m 2 |[39m [36mimport[39m { hash } [36mfrom[39m [32m'bcryptjs'[39m[33m;[39m
+     [90m 3 |[39m [36mimport[39m { appConfig } [36mfrom[39m [32m'../config/configuration'[39m[33m;[39m
+     [90m 4 |[39m [36mimport[39m { [33mUsersRepository[39m } [36mfrom[39m [32m'../auth/users.repository'[39m[33m;[39m[0m
+
+      at createRequireEsmError (node_modules/jest-runtime/build/index.js:452:17)
+      at Object.<anonymous> (src/seed/demo-seed.service.ts:1:1)
+      at Object.<anonymous> (src/seed/demo-seed.service.spec.ts:1:1)
+
+FAIL src/restaurants/restaurants.service.spec.ts
+  ● Test suite failed to run
+
+    Must use import to load ES Module: C:\Users\HP\Documents\new repo\IBT-proj\module-04-backend\days\day_73\addis-eats-api\node_modules\@nestjs\testing\index.js
+
+    The file contains ESM syntax (import/export) that could not be executed as CommonJS. Either:
+      - Configure a transform (e.g. babel-jest) that compiles this file to CommonJS (see https://jestjs.io/docs/code-transformation)
+      - If the file is in "node_modules", allow it to be transformed by adjusting "transformIgnorePatterns" (see https://jestjs.io/docs/configuration#transformignorepatterns-arraystring)
+      - Use Node v24.9+ where Jest supports require(esm) natively (see https://jestjs.io/docs/ecmascript-modules#require-of-esm)
+
+    [0m[31m[1m>[22m[39m[90m 1 |[39m [36mimport[39m { [33mTest[39m[33m,[39m [33mTestingModule[39m } [36mfrom[39m [32m'@nestjs/testing'[39m[33m;[39m
+     [90m   |[39m [31m[1m^[22m[39m
+     [90m 2 |[39m [36mimport[39m { [33mRestaurantsService[39m } [36mfrom[39m [32m'./restaurants.service'[39m[33m;[39m
+     [90m 3 |[39m
+     [90m 4 |[39m describe([32m'RestaurantsService'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at createRequireEsmError (node_modules/jest-runtime/build/index.js:452:17)
+      at Object.<anonymous> (src/restaurants/restaurants.service.spec.ts:1:1)
+
+FAIL src/restaurants/restaurants.controller.spec.ts
+  ● Test suite failed to run
+
+    Must use import to load ES Module: C:\Users\HP\Documents\new repo\IBT-proj\module-04-backend\days\day_73\addis-eats-api\node_modules\@nestjs\testing\index.js
+
+    The file contains ESM syntax (import/export) that could not be executed as CommonJS. Either:
+      - Configure a transform (e.g. babel-jest) that compiles this file to CommonJS (see https://jestjs.io/docs/code-transformation)
+      - If the file is in "node_modules", allow it to be transformed by adjusting "transformIgnorePatterns" (see https://jestjs.io/docs/configuration#transformignorepatterns-arraystring)
+      - Use Node v24.9+ where Jest supports require(esm) natively (see https://jestjs.io/docs/ecmascript-modules#require-of-esm)
+
+    [0m[31m[1m>[22m[39m[90m 1 |[39m [36mimport[39m { [33mTest[39m[33m,[39m [33mTestingModule[39m } [36mfrom[39m [32m'@nestjs/testing'[39m[33m;[39m
+     [90m   |[39m [31m[1m^[22m[39m
+     [90m 2 |[39m [36mimport[39m { [33mRestaurantsController[39m } [36mfrom[39m [32m'./restaurants.controller'[39m[33m;[39m
+     [90m 3 |[39m
+     [90m 4 |[39m describe([32m'RestaurantsController'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at createRequireEsmError (node_modules/jest-runtime/build/index.js:452:17)
+      at Object.<anonymous> (src/restaurants/restaurants.controller.spec.ts:1:1)
+
+FAIL src/order/order.service.spec.ts
+  ● Test suite failed to run
+
+    Must use import to load ES Module: C:\Users\HP\Documents\new repo\IBT-proj\module-04-backend\days\day_73\addis-eats-api\node_modules\@nestjs\testing\index.js
+
+    The file contains ESM syntax (import/export) that could not be executed as CommonJS. Either:
+      - Configure a transform (e.g. babel-jest) that compiles this file to CommonJS (see https://jestjs.io/docs/code-transformation)
+      - If the file is in "node_modules", allow it to be transformed by adjusting "transformIgnorePatterns" (see https://jestjs.io/docs/configuration#transformignorepatterns-arraystring)
+      - Use Node v24.9+ where Jest supports require(esm) natively (see https://jestjs.io/docs/ecmascript-modules#require-of-esm)
+
+    [0m[31m[1m>[22m[39m[90m 1 |[39m [36mimport[39m { [33mTest[39m[33m,[39m [33mTestingModule[39m } [36mfrom[39m [32m'@nestjs/testing'[39m[33m;[39m
+     [90m   |[39m [31m[1m^[22m[39m
+     [90m 2 |[39m [36mimport[39m { [33mOrderService[39m } [36mfrom[39m [32m'./order.service'[39m[33m;[39m
+     [90m 3 |[39m [36mimport[39m { [33mORDER_REPOSITORY[39m } [36mfrom[39m [32m'./order.repository'[39m[33m;[39m
+     [90m 4 |[39m [36mimport[39m { [33mRESTAURANT_REPOSITORY[39m } [36mfrom[39m [32m'../restaurants/restaurants.repository'[39m[33m;[39m[0m
+
+      at createRequireEsmError (node_modules/jest-runtime/build/index.js:452:17)
+      at Object.<anonymous> (src/order/order.service.spec.ts:1:1)
+
+FAIL src/order/order.policy.spec.ts
+  ● Test suite failed to run
+
+    Must use import to load ES Module: C:\Users\HP\Documents\new repo\IBT-proj\module-04-backend\days\day_73\addis-eats-api\node_modules\@nestjs\common\index.js
+
+    The file contains ESM syntax (import/export) that could not be executed as CommonJS. Either:
+      - Configure a transform (e.g. babel-jest) that compiles this file to CommonJS (see https://jestjs.io/docs/code-transformation)
+      - If the file is in "node_modules", allow it to be transformed by adjusting "transformIgnorePatterns" (see https://jestjs.io/docs/configuration#transformignorepatterns-arraystring)
+      - Use Node v24.9+ where Jest supports require(esm) natively (see https://jestjs.io/docs/ecmascript-modules#require-of-esm)
+
+    [0m[31m[1m>[22m[39m[90m 1 |[39m [36mimport[39m { [33mInjectable[39m } [36mfrom[39m [32m'@nestjs/common'[39m[33m;[39m
+     [90m   |[39m [31m[1m^[22m[39m
+     [90m 2 |[39m [36mimport[39m type { [33mAuthUser[39m } [36mfrom[39m [32m'../auth/auth.types'[39m[33m;[39m
+     [90m 3 |[39m [36mimport[39m type { [33mOrder[39m } [36mfrom[39m [32m'./order.types'[39m[33m;[39m
+     [90m 4 |[39m[0m
+
+      at createRequireEsmError (node_modules/jest-runtime/build/index.js:452:17)
+      at Object.<anonymous> (src/order/order.policy.ts:1:1)
+      at Object.<anonymous> (src/order/order.policy.spec.ts:1:1)
+
+FAIL src/order/order.controller.spec.ts
+  ● Test suite failed to run
+
+    Must use import to load ES Module: C:\Users\HP\Documents\new repo\IBT-proj\module-04-backend\days\day_73\addis-eats-api\node_modules\@nestjs\testing\index.js
+
+    The file contains ESM syntax (import/export) that could not be executed as CommonJS. Either:
+      - Configure a transform (e.g. babel-jest) that compiles this file to CommonJS (see https://jestjs.io/docs/code-transformation)
+      - If the file is in "node_modules", allow it to be transformed by adjusting "transformIgnorePatterns" (see https://jestjs.io/docs/configuration#transformignorepatterns-arraystring)
+      - Use Node v24.9+ where Jest supports require(esm) natively (see https://jestjs.io/docs/ecmascript-modules#require-of-esm)
+
+    [0m[31m[1m>[22m[39m[90m 1 |[39m [36mimport[39m { [33mTest[39m[33m,[39m [33mTestingModule[39m } [36mfrom[39m [32m'@nestjs/testing'[39m[33m;[39m
+     [90m   |[39m [31m[1m^[22m[39m
+     [90m 2 |[39m [36mimport[39m { [33mOrderController[39m } [36mfrom[39m [32m'./order.controller'[39m[33m;[39m
+     [90m 3 |[39m [36mimport[39m { [33mOrderService[39m } [36mfrom[39m [32m'./order.service'[39m[33m;[39m
+     [90m 4 |[39m[0m
+
+      at createRequireEsmError (node_modules/jest-runtime/build/index.js:452:17)
+      at Object.<anonymous> (src/order/order.controller.spec.ts:1:1)
+
+FAIL src/notifications-queue/order-status-queue.listener.spec.ts
+  ● Test suite failed to run
+
+    Must use import to load ES Module: C:\Users\HP\Documents\new repo\IBT-proj\module-04-backend\days\day_73\addis-eats-api\node_modules\@nestjs\bullmq\dist\index.js
+
+    The file contains ESM syntax (import/export) that could not be executed as CommonJS. Either:
+      - Configure a transform (e.g. babel-jest) that compiles this file to CommonJS (see https://jestjs.io/docs/code-transformation)
+      - If the file is in "node_modules", allow it to be transformed by adjusting "transformIgnorePatterns" (see https://jestjs.io/docs/configuration#transformignorepatterns-arraystring)
+      - Use Node v24.9+ where Jest supports require(esm) natively (see https://jestjs.io/docs/ecmascript-modules#require-of-esm)
+
+    [0m[31m[1m>[22m[39m[90m 1 |[39m [36mimport[39m { getQueueToken } [36mfrom[39m [32m'@nestjs/bullmq'[39m[33m;[39m
+     [90m   |[39m [31m[1m^[22m[39m
+     [90m 2 |[39m [36mimport[39m { [33mTest[39m } [36mfrom[39m [32m'@nestjs/testing'[39m[33m;[39m
+     [90m 3 |[39m [36mimport[39m type { [33mQueue[39m } [36mfrom[39m [32m'bullmq'[39m[33m;[39m
+     [90m 4 |[39m [36mimport[39m { [33mOrderStatusQueueListener[39m } [36mfrom[39m [32m'./order-status-queue.listener'[39m[33m;[39m[0m
+
+      at createRequireEsmError (node_modules/jest-runtime/build/index.js:452:17)
+      at Object.<anonymous> (src/notifications-queue/order-status-queue.listener.spec.ts:1:1)
+
+FAIL src/notifications/notifications.service.spec.ts
+  ● Test suite failed to run
+
+    Must use import to load ES Module: C:\Users\HP\Documents\new repo\IBT-proj\module-04-backend\days\day_73\addis-eats-api\node_modules\@nestjs\common\index.js
+
+    The file contains ESM syntax (import/export) that could not be executed as CommonJS. Either:
+      - Configure a transform (e.g. babel-jest) that compiles this file to CommonJS (see https://jestjs.io/docs/code-transformation)
+      - If the file is in "node_modules", allow it to be transformed by adjusting "transformIgnorePatterns" (see https://jestjs.io/docs/configuration#transformignorepatterns-arraystring)
+      - Use Node v24.9+ where Jest supports require(esm) natively (see https://jestjs.io/docs/ecmascript-modules#require-of-esm)
+
+    [0m[31m[1m>[22m[39m[90m 1 |[39m [36mimport[39m { [33mInject[39m[33m,[39m [33mInjectable[39m } [36mfrom[39m [32m'@nestjs/common'[39m[33m;[39m
+     [90m   |[39m [31m[1m^[22m[39m
+     [90m 2 |[39m [36mimport[39m { appConfig } [36mfrom[39m [32m'../config/configuration'[39m[33m;[39m
+     [90m 3 |[39m [36mimport[39m { readFile } [36mfrom[39m [32m'node:fs/promises'[39m[33m;[39m
+     [90m 4 |[39m [36mimport[39m { join } [36mfrom[39m [32m'node:path'[39m[33m;[39m[0m
+
+      at createRequireEsmError (node_modules/jest-runtime/build/index.js:452:17)
+      at Object.<anonymous> (src/notifications/notifications.service.ts:1:1)
+      at Object.<anonymous> (src/notifications/notifications.service.spec.ts:1:1)
+
+FAIL src/images/image-upload.service.spec.ts
+  ● Test suite failed to run
+
+    Must use import to load ES Module: C:\Users\HP\Documents\new repo\IBT-proj\module-04-backend\days\day_73\addis-eats-api\node_modules\@nestjs\common\index.js
+
+    The file contains ESM syntax (import/export) that could not be executed as CommonJS. Either:
+      - Configure a transform (e.g. babel-jest) that compiles this file to CommonJS (see https://jestjs.io/docs/code-transformation)
+      - If the file is in "node_modules", allow it to be transformed by adjusting "transformIgnorePatterns" (see https://jestjs.io/docs/configuration#transformignorepatterns-arraystring)
+      - Use Node v24.9+ where Jest supports require(esm) natively (see https://jestjs.io/docs/ecmascript-modules#require-of-esm)
+
+    [0m[31m[1m>[22m[39m[90m 1 |[39m [36mimport[39m { [33mUnprocessableEntityException[39m } [36mfrom[39m [32m'@nestjs/common'[39m[33m;[39m
+     [90m   |[39m [31m[1m^[22m[39m
+     [90m 2 |[39m [36mimport[39m sharp [36mfrom[39m [32m'sharp'[39m[33m;[39m
+     [90m 3 |[39m [36mimport[39m { [33mImageUploadService[39m } [36mfrom[39m [32m'./image-upload.service'[39m[33m;[39m
+     [90m 4 |[39m [36mimport[39m type { [33mImageUploadFile[39m } [36mfrom[39m [32m'./image.types'[39m[33m;[39m[0m
+
+      at createRequireEsmError (node_modules/jest-runtime/build/index.js:452:17)
+      at Object.<anonymous> (src/images/image-upload.service.spec.ts:1:1)
+
+FAIL src/dishes/dishes.service.spec.ts
+  ● Test suite failed to run
+
+    Must use import to load ES Module: C:\Users\HP\Documents\new repo\IBT-proj\module-04-backend\days\day_73\addis-eats-api\node_modules\@nestjs\testing\index.js
+
+    The file contains ESM syntax (import/export) that could not be executed as CommonJS. Either:
+      - Configure a transform (e.g. babel-jest) that compiles this file to CommonJS (see https://jestjs.io/docs/code-transformation)
+      - If the file is in "node_modules", allow it to be transformed by adjusting "transformIgnorePatterns" (see https://jestjs.io/docs/configuration#transformignorepatterns-arraystring)
+      - Use Node v24.9+ where Jest supports require(esm) natively (see https://jestjs.io/docs/ecmascript-modules#require-of-esm)
+
+    [0m[31m[1m>[22m[39m[90m 1 |[39m [36mimport[39m { [33mTest[39m[33m,[39m [33mTestingModule[39m } [36mfrom[39m [32m'@nestjs/testing'[39m[33m;[39m
+     [90m   |[39m [31m[1m^[22m[39m
+     [90m 2 |[39m [36mimport[39m { [33mDishesService[39m } [36mfrom[39m [32m'./dishes.service'[39m[33m;[39m
+     [90m 3 |[39m
+     [90m 4 |[39m describe([32m'DishesService'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at createRequireEsmError (node_modules/jest-runtime/build/index.js:452:17)
+      at Object.<anonymous> (src/dishes/dishes.service.spec.ts:1:1)
+
+FAIL src/dishes/dishes.controller.spec.ts
+  ● Test suite failed to run
+
+    Must use import to load ES Module: C:\Users\HP\Documents\new repo\IBT-proj\module-04-backend\days\day_73\addis-eats-api\node_modules\@nestjs\testing\index.js
+
+    The file contains ESM syntax (import/export) that could not be executed as CommonJS. Either:
+      - Configure a transform (e.g. babel-jest) that compiles this file to CommonJS (see https://jestjs.io/docs/code-transformation)
+      - If the file is in "node_modules", allow it to be transformed by adjusting "transformIgnorePatterns" (see https://jestjs.io/docs/configuration#transformignorepatterns-arraystring)
+      - Use Node v24.9+ where Jest supports require(esm) natively (see https://jestjs.io/docs/ecmascript-modules#require-of-esm)
+
+    [0m[31m[1m>[22m[39m[90m 1 |[39m [36mimport[39m { [33mTest[39m[33m,[39m [33mTestingModule[39m } [36mfrom[39m [32m'@nestjs/testing'[39m[33m;[39m
+     [90m   |[39m [31m[1m^[22m[39m
+     [90m 2 |[39m [36mimport[39m { [33mDishesController[39m } [36mfrom[39m [32m'./dishes.controller'[39m[33m;[39m
+     [90m 3 |[39m
+     [90m 4 |[39m describe([32m'DishesController'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at createRequireEsmError (node_modules/jest-runtime/build/index.js:452:17)
+      at Object.<anonymous> (src/dishes/dishes.controller.spec.ts:1:1)
+
+FAIL src/auth/auth.service.spec.ts
+  ● Test suite failed to run
+
+    Must use import to load ES Module: C:\Users\HP\Documents\new repo\IBT-proj\module-04-backend\days\day_73\addis-eats-api\node_modules\@nestjs\testing\index.js
+
+    The file contains ESM syntax (import/export) that could not be executed as CommonJS. Either:
+      - Configure a transform (e.g. babel-jest) that compiles this file to CommonJS (see https://jestjs.io/docs/code-transformation)
+      - If the file is in "node_modules", allow it to be transformed by adjusting "transformIgnorePatterns" (see https://jestjs.io/docs/configuration#transformignorepatterns-arraystring)
+      - Use Node v24.9+ where Jest supports require(esm) natively (see https://jestjs.io/docs/ecmascript-modules#require-of-esm)
+
+    [0m[31m[1m>[22m[39m[90m 1 |[39m [36mimport[39m { [33mTest[39m[33m,[39m [33mTestingModule[39m } [36mfrom[39m [32m'@nestjs/testing'[39m[33m;[39m
+     [90m   |[39m [31m[1m^[22m[39m
+     [90m 2 |[39m [36mimport[39m { [33mAuthService[39m } [36mfrom[39m [32m'./auth.service'[39m[33m;[39m
+     [90m 3 |[39m
+     [90m 4 |[39m describe([32m'AuthService'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at createRequireEsmError (node_modules/jest-runtime/build/index.js:452:17)
+      at Object.<anonymous> (src/auth/auth.service.spec.ts:1:1)
+
+FAIL src/auth/auth.controller.spec.ts
+  ● Test suite failed to run
+
+    Must use import to load ES Module: C:\Users\HP\Documents\new repo\IBT-proj\module-04-backend\days\day_73\addis-eats-api\node_modules\@nestjs\testing\index.js
+
+    The file contains ESM syntax (import/export) that could not be executed as CommonJS. Either:
+      - Configure a transform (e.g. babel-jest) that compiles this file to CommonJS (see https://jestjs.io/docs/code-transformation)
+      - If the file is in "node_modules", allow it to be transformed by adjusting "transformIgnorePatterns" (see https://jestjs.io/docs/configuration#transformignorepatterns-arraystring)
+      - Use Node v24.9+ where Jest supports require(esm) natively (see https://jestjs.io/docs/ecmascript-modules#require-of-esm)
+
+    [0m[31m[1m>[22m[39m[90m 1 |[39m [36mimport[39m { [33mTest[39m[33m,[39m [33mTestingModule[39m } [36mfrom[39m [32m'@nestjs/testing'[39m[33m;[39m
+     [90m   |[39m [31m[1m^[22m[39m
+     [90m 2 |[39m [36mimport[39m { [33mAuthController[39m } [36mfrom[39m [32m'./auth.controller'[39m[33m;[39m
+     [90m 3 |[39m
+     [90m 4 |[39m describe([32m'AuthController'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at createRequireEsmError (node_modules/jest-runtime/build/index.js:452:17)
+      at Object.<anonymous> (src/auth/auth.controller.spec.ts:1:1)
+
+FAIL src/app.controller.spec.ts
+  ● Test suite failed to run
+
+    Must use import to load ES Module: C:\Users\HP\Documents\new repo\IBT-proj\module-04-backend\days\day_73\addis-eats-api\node_modules\@nestjs\testing\index.js
+
+    The file contains ESM syntax (import/export) that could not be executed as CommonJS. Either:
+      - Configure a transform (e.g. babel-jest) that compiles this file to CommonJS (see https://jestjs.io/docs/code-transformation)
+      - If the file is in "node_modules", allow it to be transformed by adjusting "transformIgnorePatterns" (see https://jestjs.io/docs/configuration#transformignorepatterns-arraystring)
+      - Use Node v24.9+ where Jest supports require(esm) natively (see https://jestjs.io/docs/ecmascript-modules#require-of-esm)
+
+    [0m[31m[1m>[22m[39m[90m 1 |[39m [36mimport[39m { [33mTest[39m[33m,[39m [33mTestingModule[39m } [36mfrom[39m [32m'@nestjs/testing'[39m[33m;[39m
+     [90m   |[39m [31m[1m^[22m[39m
+     [90m 2 |[39m [36mimport[39m { [33mAppController[39m } [36mfrom[39m [32m'./app.controller'[39m[33m;[39m
+     [90m 3 |[39m [36mimport[39m { [33mAppService[39m } [36mfrom[39m [32m'./app.service'[39m[33m;[39m
+     [90m 4 |[39m[0m
+
+      at createRequireEsmError (node_modules/jest-runtime/build/index.js:452:17)
+      at Object.<anonymous> (src/app.controller.spec.ts:1:1)
+
+PASS src/order/order.transitions.spec.ts
+  order status transition table
+    √ defines a transition list for every status (4 ms)
+    √ allows Pending -> Pending: false (1 ms)
+    √ allows Pending -> Confirmed: true
+    √ allows Pending -> Preparing: false (1 ms)
+    √ allows Pending -> Ready: false (1 ms)
+    √ allows Pending -> Delivered: false
+    √ allows Pending -> Cancelled: true
+    √ allows Confirmed -> Pending: false (1 ms)
+    √ allows Confirmed -> Confirmed: false
+    √ allows Confirmed -> Preparing: true (1 ms)
+    √ allows Confirmed -> Ready: false (1 ms)
+    √ allows Confirmed -> Delivered: false
+    √ allows Confirmed -> Cancelled: true (1 ms)
+    √ allows Preparing -> Pending: false
+    √ allows Preparing -> Confirmed: false
+    √ allows Preparing -> Preparing: false
+    √ allows Preparing -> Ready: true
+    √ allows Preparing -> Delivered: false
+    √ allows Preparing -> Cancelled: false
+    √ allows Ready -> Pending: false (1 ms)
+    √ allows Ready -> Confirmed: false
+    √ allows Ready -> Preparing: false (1 ms)
+    √ allows Ready -> Ready: false
+    √ allows Ready -> Delivered: true
+    √ allows Ready -> Cancelled: false
+    √ allows Delivered -> Pending: false
+    √ allows Delivered -> Confirmed: false (1 ms)
+    √ allows Delivered -> Preparing: false
+    √ allows Delivered -> Ready: false (1 ms)
+    √ allows Delivered -> Delivered: false
+    √ allows Delivered -> Cancelled: false
+    √ allows Cancelled -> Pending: false
+    √ allows Cancelled -> Confirmed: false
+    √ allows Cancelled -> Preparing: false
+    √ allows Cancelled -> Ready: false
+    √ allows Cancelled -> Delivered: false (1 ms)
+    √ allows Cancelled -> Cancelled: false
+    √ contains exactly the six permitted transitions (1 ms)
+
+Test Suites: 18 failed, 1 passed, 19 total
+Tests:       38 passed, 38 total
+Snapshots:   0 total
+Time:        2.546 s
+Ran all test suites.
