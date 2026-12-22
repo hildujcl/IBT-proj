@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Order confirmation</title>
+  </head>
+  <body style="margin:0;padding:24px;background:#f5f5f5;font-family:Arial,sans-serif;color:#222;">
+    <main style="max-width:600px;margin:0 auto;padding:28px;background:#fff;border-radius:12px;">
+      <h1 style="margin-top:0;">Your order is confirmed</h1>
+      <p>Hello {{customerName}},</p>
+      <p>We've received your order from <strong>{{restaurantName}}</strong>.</p>
+      <p><strong>Order number:</strong> #{{orderId}}<br />
+         <strong>Status:</strong> {{status}}<br />
+         <strong>Delivery area:</strong> {{area}}</p>
+      <h2>Order details</h2>
+      <ul>{{itemsHtml}}</ul>
+      <p><strong>Items subtotal:</strong> {{subtotal}}<br />
+         <strong>Delivery fee:</strong> {{deliveryFee}}<br />
+         <strong>Total:</strong> {{grandTotal}}</p>
+      <p><a href="{{orderUrl}}">View your order in Addis Eats</a></p>
+      <p>Thank you for ordering with Addis Eats.</p>
+    </main>
+  </body>
+</html>
